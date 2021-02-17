@@ -5,7 +5,7 @@ iterable displayer widget
 The popup widget provided by this ae namespace portion can be used for to display the items of any type of iterable,
 like dicts, lists and tuples.
 
-Additionally it will display any sub-item of the types dict, list or tuple recursively.
+Additionally it will recursively display any sub-item of the types dict, list or tuple.
 
 
 iterable displayer usage
@@ -22,6 +22,11 @@ The used widget class is depending on the type of the sub-item. For non-iterable
 widget will be used. If instead a sub-item is containing another iterable then :class:`IterableDisplayerPopup` will use
 the `IterableDisplayerButton` class, which when tapped displays another instance of :class:`IterableDisplayerPopup`
 with the sub-sub-items.
+
+.. note::
+    The string in the :attr:`~kivy.uix.popup.Popup.title` property may be shortened automatically by
+    :class:`~ae.kivy_app.FlowPopup`, depending on the width of the popup layout and the `font_size` app state.
+
 """
 from typing import Any, Dict, Union
 
@@ -33,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 
 
 Builder.load_string('''\
@@ -64,17 +69,16 @@ Builder.load_string('''\
 
 
 class IterableDisplayerPopup(FlowPopup):
-    """ popup window displaying debug data. """
+    """ FlowPopup displaying iterable data - useful for quick prototyping and debugging. """
     data = ObjectProperty()                 #: the iterable (dict, list, tuple) from which the items will be shown
 
-    def compile_data_maps(self, data: Union[dict, list, tuple]):
+    @staticmethod
+    def compile_data_maps(data: Union[dict, list, tuple]):
         """ re-create data maps if self.data changes.
 
         :param data:            dict/list/tuple data to display (==self.data binding).
         :return:                list of dicts for to be assigned to self.child_data_maps.
         """
-        assert data == self.data
-
         if isinstance(data, dict):
             items = data.items()
         else:                               # if isinstance(data, (list, tuple)):
@@ -89,7 +93,7 @@ class IterableDisplayerPopup(FlowPopup):
             if isinstance(val, (dict, list, tuple)):
                 cls = 'IterableDisplayerButton'
                 kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer')
-                kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text[:42], data=val))
+                kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text, data=val))
             else:
                 cls = 'IterableDisplayerLabel'
             cdm.append(dict(cls=cls, attributes=kwargs))
