@@ -2,7 +2,7 @@
 iterable displayer widget
 =========================
 
-The popup widget provided by this ae namespace portion can be used for to display the items of any type of iterable,
+The popup widget provided by this ae namespace portion can be used to display the items of any type of iterable,
 like dicts, lists and tuples.
 
 Additionally it will recursively display any sub-item of the types dict, list or tuple.
@@ -11,13 +11,13 @@ Additionally it will recursively display any sub-item of the types dict, list or
 iterable displayer usage
 ------------------------
 
-For to open a popup displaying the keys/indexes and values of an iterable simple instantiate
+To open a popup displaying the keys/indexes and values of an iterable simple instantiate
 :class:`IterableDisplayerPopup`. You can specify a popup window title string via the `title` kwarg and pass the iterable
 to the `data` kwarg (or property)::
 
     dict_displayer = IterableDisplayerPopup(title="popup window title", data=iterable_data)
 
-A widget will be automatically instantiated for each sub-item of `iterable_data` for to display the item key and value.
+A widget will be automatically instantiated for each sub-item of `iterable_data` to display the item key and value.
 The used widget class is depending on the type of the sub-item. For non-iterable sub-items the `IterableDisplayerLabel`
 widget will be used. If instead a sub-item is containing another iterable then :class:`IterableDisplayerPopup` will use
 the `IterableDisplayerButton` class, which when tapped displays another instance of :class:`IterableDisplayerPopup`
@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.2'
+__version__ = '0.1.3'
 
 
 Builder.load_string('''\
@@ -63,6 +63,8 @@ Builder.load_string('''\
 <IterableDisplayerButton@FlowButton>
     text_size: self.size
     halign: 'left'
+    shorten: True
+    shorten_from: 'right'
     square_fill_ink: app.main_app.flow_path_ink[:3] + (0.21, )
     square_fill_pos: self.pos
 ''')
@@ -77,7 +79,7 @@ class IterableDisplayerPopup(FlowPopup):
         """ re-create data maps if self.data changes.
 
         :param data:            dict/list/tuple data to display (==self.data binding).
-        :return:                list of dicts for to be assigned to self.child_data_maps.
+        :return:                list of dicts to be assigned to self.child_data_maps.
         """
         if isinstance(data, dict):
             items = data.items()
