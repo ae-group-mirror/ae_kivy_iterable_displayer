@@ -38,10 +38,14 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.3'
+__version__ = '0.1.4'
 
 
-Builder.load_string('''\
+KEY_VAL_SEPARATOR = ": "
+
+
+Builder.load_string('''#: set KEY_VAL_SEPARATOR "''' + KEY_VAL_SEPARATOR + '''"
+
 <IterableDisplayerPopup>
     child_data_maps: self.compile_data_maps(self.data)
     size_hint_y: None
@@ -51,22 +55,50 @@ Builder.load_string('''\
 <IterableDisplayerLabel@ScrollView>
     size_hint: 1, None
     height: int(app.app_states['font_size'] * 1.5)
-    text: lbl.text
+    text: "." + KEY_VAL_SEPARATOR + "."
     do_scroll_y: False
-    ImageLabel:
-        id: lbl
-        text: root.text
-        size_hint: None, None
-        text_size: None, self.height
-        size: self.texture_size
+    BoxLayout:
+        size_hint: None, 1
+        width: key.width + val.width
+        ImageLabel:
+            id: key
+            size_hint_x: None
+            width: root.width * .3
+            text_size: root.width * .3, self.height
+            halign: 'left'
+            shorten: True
+            shorten_from: 'right'
+            text: root.text[:root.text.index(KEY_VAL_SEPARATOR)]
+        ImageLabel:
+            id: val
+            text: root.text[root.text.index(KEY_VAL_SEPARATOR) + len(KEY_VAL_SEPARATOR):]
+            text_size: None, self.height
+            size: self.texture_size
 
-<IterableDisplayerButton@FlowButton>
-    text_size: self.size
-    halign: 'left'
-    shorten: True
-    shorten_from: 'right'
-    square_fill_ink: app.main_app.flow_path_ink[:3] + (0.21, )
-    square_fill_pos: self.pos
+<IterableDisplayerButton@BoxLayout>
+    size_hint: 1, None
+    height: int(app.app_states['font_size'] * 1.5)
+    text: "-" + KEY_VAL_SEPARATOR + "-"
+    tap_flow_id: ""
+    tap_kwargs: {}
+    ImageLabel:
+        size_hint_x: 0.3
+        text_size: self.size
+        halign: 'left'
+        shorten: True
+        shorten_from: 'right'
+        text: root.text[:root.text.index(KEY_VAL_SEPARATOR)]
+    FlowButton:
+        size_hint_x: 0.69
+        text_size: self.size
+        halign: 'left'
+        shorten: True
+        shorten_from: 'right'
+        text: root.text[root.text.index(KEY_VAL_SEPARATOR) + len(KEY_VAL_SEPARATOR):]
+        tap_flow_id: root.tap_flow_id
+        tap_kwargs: root.tap_kwargs
+        square_fill_ink: app.main_app.flow_path_ink[:3] + (0.18, )
+        square_fill_pos: self.pos
 ''')
 
 
@@ -88,13 +120,13 @@ class IterableDisplayerPopup(FlowPopup):
 
         cdm = list()
         for key, val in items:
-            text = str(key) + ": " + str(val)
+            text = str(key) + KEY_VAL_SEPARATOR + str(val)
             if key in ('transferred_bytes', 'total_bytes') and val > 1024:
                 text += " (" + file_transfer_progress(val) + ")"
             kwargs: Dict[str, Any] = dict(text=text)
             if isinstance(val, (dict, list, tuple)):
                 cls = 'IterableDisplayerButton'
-                kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer')
+                kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer', 'iterable sub item info')
                 kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text, data=val))
             else:
                 cls = 'IterableDisplayerLabel'
