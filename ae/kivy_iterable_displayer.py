@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.5'
+__version__ = '0.1.6'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -124,7 +124,7 @@ class IterableDisplayerPopup(FlowPopup):
 
         cdm = list()
         for key, val in items:
-            text = (str(key) + KEY_VAL_SEPARATOR + str(val))[:999]  # cut long text preventing black texture kivy/gl bug
+            text = (str(key) + KEY_VAL_SEPARATOR + str(val))[:369]  # cut long text preventing black texture kivy/gl bug
             if key in ('transferred_bytes', 'total_bytes') and val > 1024:
                 text += " (" + file_transfer_progress(val) + ")"
             kwargs: Dict[str, Any] = dict(text=text)
