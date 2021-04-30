@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.6'
+__version__ = '0.1.7'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -130,7 +130,7 @@ class IterableDisplayerPopup(FlowPopup):
             kwargs: Dict[str, Any] = dict(text=text)
             if isinstance(val, (dict, list, tuple)):
                 cls = 'IterableDisplayerButton'
-                kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer', 'iterable sub item info')
+                kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer', text)
                 kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text, data=val))
             else:
                 cls = 'IterableDisplayerLabel'
