@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.1.7'
+__version__ = '0.2.7'
 
 
 KEY_VAL_SEPARATOR = ": "
