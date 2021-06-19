@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.2.7'
+__version__ = '0.2.8'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -55,6 +55,7 @@ Builder.load_string('''#: set KEY_VAL_SEPARATOR "''' + KEY_VAL_SEPARATOR + '''"
         height: root.optimal_content_height
 
 <IterableDisplayerContent@DynamicChildrenBehavior+BoxLayout>
+    orientation: 'vertical'
 
 <IterableDisplayerLabel@ScrollView>
     size_hint: 1, None
