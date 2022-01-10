@@ -38,7 +38,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.2.8'
+__version__ = '0.3.8'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -123,7 +123,7 @@ class IterableDisplayerPopup(FlowPopup):
         else:                               # if isinstance(data, (list, tuple)):
             items = enumerate(data)         # type: ignore # we treat tuple/lists like dicts with the index as the key
 
-        cdm = list()
+        cdm = []
         for key, val in items:
             text = (str(key) + KEY_VAL_SEPARATOR + str(val))[:369]  # cut long text preventing black texture kivy/gl bug
             if key in ('transferred_bytes', 'total_bytes') and val > 1024:
