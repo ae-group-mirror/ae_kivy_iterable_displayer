@@ -7,6 +7,20 @@ def test_import():
 
 
 class TestIterableDisplayerPopup:
+    def test_compile_child_maps_from_dict(self):
+        idp = IterableDisplayerPopup
+        child_maps = idp.compile_data_maps(dict(a="a", b="bb", c="ccc"))
+
+        assert isinstance(child_maps, list)
+        assert len(child_maps) == 3
+        assert isinstance(child_maps[0], dict)
+        assert 'cls' in child_maps[0]
+        assert child_maps[0]['cls'] == 'IterableDisplayerLabel'
+        assert 'attributes' in child_maps[0]
+        assert isinstance(child_maps[0]['attributes'], dict)
+        assert 'text' in child_maps[0]['attributes']
+        assert child_maps[0]['attributes']['text'] == "a" + KEY_VAL_SEPARATOR + "a"
+
     def test_compile_child_maps_from_list(self):
         idp = IterableDisplayerPopup
         child_maps = idp.compile_data_maps(["a", "bb", "ccc"])
@@ -21,6 +35,25 @@ class TestIterableDisplayerPopup:
         assert 'text' in child_maps[0]['attributes']
         assert child_maps[0]['attributes']['text'] == "0" + KEY_VAL_SEPARATOR + "a"
 
+    def test_compile_child_maps_from_set(self):
+        idp = IterableDisplayerPopup
+        tst_set = {"aas", "bbs", "ccs"}
+        child_maps = idp.compile_data_maps(tst_set)
+
+        assert isinstance(child_maps, list)
+        assert len(child_maps) == 3
+        assert isinstance(child_maps[0], dict)
+        assert 'cls' in child_maps[0]
+        assert child_maps[0]['cls'] == 'IterableDisplayerLabel'
+        assert 'attributes' in child_maps[0]
+        assert isinstance(child_maps[0]['attributes'], dict)
+        assert 'text' in child_maps[0]['attributes']
+        for idx, chi_map in enumerate(child_maps):      # set is unordered
+            prefix = str(idx) + KEY_VAL_SEPARATOR
+            assert child_maps[idx]['attributes']['text'].startswith(prefix)
+            tst_set.remove(child_maps[idx]['attributes']['text'][len(prefix):])
+        assert not tst_set
+
     def test_compile_child_maps_from_tuple(self):
         idp = IterableDisplayerPopup
         child_maps = idp.compile_data_maps(("a", "bb", "ccc"))
@@ -34,20 +67,6 @@ class TestIterableDisplayerPopup:
         assert isinstance(child_maps[0]['attributes'], dict)
         assert 'text' in child_maps[0]['attributes']
         assert child_maps[0]['attributes']['text'] == "0" + KEY_VAL_SEPARATOR + "a"
-
-    def test_compile_child_maps_from_dict(self):
-        idp = IterableDisplayerPopup
-        child_maps = idp.compile_data_maps(dict(a="a", b="bb", c="ccc"))
-
-        assert isinstance(child_maps, list)
-        assert len(child_maps) == 3
-        assert isinstance(child_maps[0], dict)
-        assert 'cls' in child_maps[0]
-        assert child_maps[0]['cls'] == 'IterableDisplayerLabel'
-        assert 'attributes' in child_maps[0]
-        assert isinstance(child_maps[0]['attributes'], dict)
-        assert 'text' in child_maps[0]['attributes']
-        assert child_maps[0]['attributes']['text'] == "a" + KEY_VAL_SEPARATOR + "a"
 
     def test_compile_child_maps_from_complex_data_structure(self):
         idp = IterableDisplayerPopup

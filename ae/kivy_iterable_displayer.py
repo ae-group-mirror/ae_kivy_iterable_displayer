@@ -2,10 +2,8 @@
 iterable displayer widget
 =========================
 
-The popup widget provided by this ae namespace portion can be used to display the items of any type of iterable,
-like dicts, lists and tuples.
-
-Additionally it will recursively display any sub-item of the types dict, list or tuple.
+The popup widget provided by this ae namespace portion displays items and sub-items of any type of iterables,
+like dicts, lists, sets and tuples.
 
 
 iterable displayer usage
@@ -38,7 +36,7 @@ from ae.gui_app import id_of_flow                           # type: ignore
 from ae.kivy_app import FlowPopup                           # type: ignore
 
 
-__version__ = '0.3.9'
+__version__ = '0.3.10'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -109,19 +107,19 @@ Builder.load_string('''#: set KEY_VAL_SEPARATOR "''' + KEY_VAL_SEPARATOR + '''"
 
 class IterableDisplayerPopup(FlowPopup):
     """ FlowPopup displaying iterable data - useful for quick prototyping and debugging. """
-    data = ObjectProperty()                 #: the iterable (dict, list, tuple) from which the items will be shown
+    data = ObjectProperty()                 #: the iterable (dict, list, set, tuple) from which the items will be shown
 
     @staticmethod
-    def compile_data_maps(data: Union[dict, list, tuple]):
-        """ re-create data maps if self.data changes.
+    def compile_data_maps(data: Union[dict, list, set, tuple]):
+        """ re-create data maps if the :attr:`~IterableDisplayerPopup.data` attribute changes.
 
-        :param data:            dict/list/tuple data to display (==self.data binding).
+        :param data:            dict/list/set/tuple data to display (==self.data binding).
         :return:                list of dicts to be assigned to self.child_data_maps.
         """
         if isinstance(data, dict):
             items = data.items()
-        else:                               # if isinstance(data, (list, tuple)):
-            items = enumerate(data)         # type: ignore # we treat tuple/lists like dicts with the index as the key
+        else:                               # if isinstance(data, (list, set, tuple)):
+            items = enumerate(data)         # type: ignore # treat the other types like dicts with the index as the key
 
         cdm = []
         for key, val in items:
@@ -129,7 +127,7 @@ class IterableDisplayerPopup(FlowPopup):
             if key in ('transferred_bytes', 'total_bytes') and val > 1024:
                 text += " (" + file_transfer_progress(val) + ")"
             kwargs: Dict[str, Any] = dict(text=text)
-            if isinstance(val, (dict, list, tuple)):
+            if isinstance(val, (dict, list, set, tuple)):
                 cls = 'IterableDisplayerButton'
                 kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer', text)
                 kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text, data=val))
