@@ -23,7 +23,7 @@ with the sub-sub-items.
 
 .. note::
     The string in the :attr:`~kivy.uix.popup.Popup.title` property may be shortened automatically by
-    :class:`~ae.kivy_app.FlowPopup`, depending on the width of the popup layout and the `font_size` app state.
+    :class:`~ae.kivy.widgets.FlowPopup`, depending on the width of the popup layout and the `font_size` app state.
 
 """
 from typing import Any, Dict, Union
@@ -33,16 +33,17 @@ from kivy.properties import ObjectProperty                  # type: ignore # pyl
 
 from ae.files import file_transfer_progress                 # type: ignore
 from ae.gui_app import id_of_flow                           # type: ignore
-from ae.kivy_app import FlowPopup                           # type: ignore
+from ae.kivy.widgets import FlowPopup                       # type: ignore
 
 
-__version__ = '0.3.10'
+__version__ = '0.3.11'
 
 
 KEY_VAL_SEPARATOR = ": "
 
 
-Builder.load_string('''#: set KEY_VAL_SEPARATOR "''' + KEY_VAL_SEPARATOR + '''"
+Builder.load_string('''
+#: set KEY_VAL_SEPARATOR "''' + KEY_VAL_SEPARATOR + '''"
 
 <IterableDisplayerPopup>
     optimal_content_height: content_box.minimum_height
