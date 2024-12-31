@@ -1,16 +1,16 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.91 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.13 -->
-# kivy_iterable_displayer 0.3.11
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.95 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.14 -->
+# kivy_iterable_displayer 0.3.12
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_iterable_displayer/develop?logo=python)](
     https://gitlab.com/ae-group/ae_kivy_iterable_displayer)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_iterable_displayer/release0.3.10?logo=python)](
-    https://gitlab.com/ae-group/ae_kivy_iterable_displayer/-/tree/release0.3.10)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_kivy_iterable_displayer/release0.3.11?logo=python)](
+    https://gitlab.com/ae-group/ae_kivy_iterable_displayer/-/tree/release0.3.11)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_kivy_iterable_displayer)](
     https://pypi.org/project/ae-kivy-iterable-displayer/#history)
 
->ae namespace module portion kivy_iterable_displayer: iterable displayer widget.
+>ae_kivy_iterable_displayer module 0.3.12.
 
 [![Coverage](https://ae-group.gitlab.io/ae_kivy_iterable_displayer/coverage.svg)](
     https://ae-group.gitlab.io/ae_kivy_iterable_displayer/coverage/index.html)
