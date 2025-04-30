@@ -1,4 +1,4 @@
 # dependencies of the kivy_iterable_displayer portion
 ae_files
-ae_gui_app
+ae_gui
 ae_kivy

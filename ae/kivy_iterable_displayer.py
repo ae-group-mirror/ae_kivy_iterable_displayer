@@ -2,41 +2,41 @@
 iterable displayer widget
 =========================
 
-The popup widget provided by this ae namespace portion displays items and sub-items of any type of iterables,
+the popup widget provided by this ae namespace portion displays items and subitems of any type of iterables,
 like dicts, lists, sets and tuples.
 
 
 iterable displayer usage
 ------------------------
 
-To open a popup displaying the keys/indexes and values of an iterable simple instantiate
-:class:`IterableDisplayerPopup`. You can specify a popup window title string via the `title` kwarg and pass the iterable
+to open a popup displaying the keys/indexes and values of any iterable, create an instance of the class
+:class:`IterableDisplayerPopup`. you can specify a popup window title string via the `title` kwarg and pass the iterable
 to the `data` kwarg (or property)::
 
     dict_displayer = IterableDisplayerPopup(title="popup window title", data=iterable_data)
 
-A widget will be automatically instantiated for each sub-item of `iterable_data` to display the item key and value.
-The used widget class is depending on the type of the sub-item. For non-iterable sub-items the `IterableDisplayerLabel`
-widget will be used. If instead a sub-item is containing another iterable then :class:`IterableDisplayerPopup` will use
+a widget will be automatically instantiated for each subitem of `iterable_data` to display the item key and value.
+the used widget class is depending on the type of the subitem. for non-iterable subitems the `IterableDisplayerLabel`
+widget will be used. if instead a subitem contains another iterable, then :class:`IterableDisplayerPopup` will use
 the `IterableDisplayerButton` class, which when tapped displays another instance of :class:`IterableDisplayerPopup`
-with the sub-sub-items.
+with the sub-subitems.
 
 .. note::
-    The string in the :attr:`~kivy.uix.popup.Popup.title` property may be shortened automatically by
+    the string in the :attr:`~kivy.uix.popup.Popup.title` property may be shortened automatically by
     :class:`~ae.kivy.widgets.FlowPopup`, depending on the width of the popup layout and the `font_size` app state.
 
 """
-from typing import Any, Dict, Union
+from typing import Any, Union
 
 from kivy.lang import Builder                               # type: ignore
 from kivy.properties import ObjectProperty                  # type: ignore # pylint: disable=no-name-in-module
 
 from ae.files import file_transfer_progress                 # type: ignore
-from ae.gui_app import id_of_flow                           # type: ignore
+from ae.gui.utils import id_of_flow                         # type: ignore
 from ae.kivy.widgets import FlowPopup                       # type: ignore
 
 
-__version__ = '0.3.13'
+__version__ = '0.3.14'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -127,13 +127,13 @@ class IterableDisplayerPopup(FlowPopup):
             text = (str(key) + KEY_VAL_SEPARATOR + str(val))[:963]  # cut long text preventing black texture kivy/gl bug
             if key in ('transferred_bytes', 'total_bytes') and val > 1024:
                 text += " (" + file_transfer_progress(val) + ")"
-            kwargs: Dict[str, Any] = dict(text=text)
+            kwargs: dict[str, Any] = {'text': text}
             if isinstance(val, (dict, list, set, tuple)):
                 cls = 'IterableDisplayerButton'
                 kwargs['tap_flow_id'] = id_of_flow('open', 'iterable_displayer', text)
-                kwargs['tap_kwargs'] = dict(popup_kwargs=dict(title=text, data=val))
+                kwargs['tap_kwargs'] = {'popup_kwargs': {'title': text, 'data': val}}
             else:
                 cls = 'IterableDisplayerLabel'
-            cdm.append(dict(cls=cls, attributes=kwargs))
+            cdm.append({'cls': cls, 'attributes': kwargs})
 
         return cdm
