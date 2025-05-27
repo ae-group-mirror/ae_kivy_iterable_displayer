@@ -36,7 +36,7 @@ from ae.gui.utils import id_of_flow                         # type: ignore
 from ae.kivy.widgets import FlowPopup                       # type: ignore
 
 
-__version__ = '0.3.14'
+__version__ = '0.3.15'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -56,26 +56,27 @@ Builder.load_string('''
 <IterableDisplayerContent@DynamicChildrenBehavior+BoxLayout>
     orientation: 'vertical'
 
-<IterableDisplayerLabel@ScrollView>
+<IterableDisplayerLabel@BoxLayout>
+    text: "." + KEY_VAL_SEPARATOR + "."
     size_hint: 1, None
     height: app.button_height
-    text: "." + KEY_VAL_SEPARATOR + "."
-    do_scroll_y: False
-    BoxLayout:
-        size_hint: None, 1
-        width: key.width + val.width
-        ImageLabel:
-            id: key
-            size_hint_x: None
-            width: root.width * .3
-            text_size: root.width * .3, self.height
-            halign: 'left'
-            shorten: True
-            shorten_from: 'right'
-            text: root.text[:root.text.index(KEY_VAL_SEPARATOR)]
+    ImageLabel:
+        id: key
+        size_hint_x: None
+        width: root.width * .3
+        text_size: root.width * .3, self.height
+        halign: 'left'
+        shorten: True
+        shorten_from: 'right'
+        text: root.text[:root.text.index(KEY_VAL_SEPARATOR)]
+    ScrollView:
+        size_hint: 1, None
+        height: app.button_height
+        do_scroll_y: False
         ImageLabel:
             id: val
             text: root.text[root.text.index(KEY_VAL_SEPARATOR) + len(KEY_VAL_SEPARATOR):]
+            size_hint: None, None
             text_size: None, self.height
             size: self.texture_size
 
