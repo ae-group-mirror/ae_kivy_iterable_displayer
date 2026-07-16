@@ -26,7 +26,7 @@ with the sub-subitems.
     :class:`~ae.kivy.widgets.FlowPopup`, depending on the width of the popup layout and the `font_size` app state.
 
 """
-from typing import Any, Union
+from typing import Any
 
 from kivy.lang import Builder                               # type: ignore
 from kivy.properties import ObjectProperty                  # type: ignore # pylint: disable=no-name-in-module
@@ -36,7 +36,7 @@ from ae.gui.utils import id_of_flow                         # type: ignore
 from ae.kivy.widgets import FlowPopup                       # type: ignore
 
 
-__version__ = '0.3.15'
+__version__ = '0.3.16'
 
 
 KEY_VAL_SEPARATOR = ": "
@@ -107,12 +107,12 @@ Builder.load_string('''
 ''')
 
 
-class IterableDisplayerPopup(FlowPopup):
+class IterableDisplayerPopup(FlowPopup):    # pylint: disable=too-many-ancestors
     """ FlowPopup displaying iterable data - useful for quick prototyping and debugging. """
     data = ObjectProperty()                 #: the iterable (dict, list, set, tuple) from which the items will be shown
 
     @staticmethod
-    def compile_data_maps(data: Union[dict, list, set, tuple]):
+    def compile_data_maps(data: dict | list | set | tuple):
         """ re-create data maps if the :attr:`~IterableDisplayerPopup.data` attribute changes.
 
         :param data:            dict/list/set/tuple data to display (==self.data binding).
